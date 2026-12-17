@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALAM AL KAHAF | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #1a1a1a;
+            --accent-color: #3b82f6;
+            --card-bg: #f7f7f7;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="black" stroke="white" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>'), auto;
+        }
+
+        a, button { cursor: pointer; }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Sticky top bar */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(128, 128, 128, 0.12);
+        }
+
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -4px;
+            width: 0; height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Framed portrait */
+        .portrait-frame {
+            position: relative;
+            width: 300px;
+            height: 380px;
+        }
+        .portrait-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            transform: translate(18px, 18px);
+            border: 3px solid var(--accent-color);
+            border-radius: 1.5rem;
+        }
+        .portrait-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            border: 8px solid #ffffff;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            background: var(--card-bg);
+        }
+
+        .social-link {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+        .social-link:hover {
+            transform: translateY(-3px);
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .project-box, .adventure-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(128, 128, 128, 0.1);
+            transition: all 0.3s ease;
+        }
+        .project-box:hover, .adventure-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Placeholder art for cards without a photo yet */
+        .card-art {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            transition: transform 0.5s;
+        }
+        .group:hover .card-art { transform: scale(1.1); }
+
+        .fuji-gradient { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
+        .jeju-gradient { background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); }
+        .osaka-gradient { background: linear-gradient(135deg, #b45309 0%, #7c2d12 100%); }
+        .drive-box { background: rgba(59, 130, 246, 0.05); border: 2px dashed var(--accent-color); }
+
+        .tag { font-size: 11px; }
+
+        @media (max-width: 768px) {
+            .portrait-frame { width: 250px; height: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <header class="top-bar">
+        <div class="max-w-[1200px] mx-auto px-6 py-5 flex flex-col md:flex-row md:justify-between md:items-center gap-3">
+            <a href="#home" class="text-4xl md:text-5xl font-extrabold tracking-tight">Portfolio</a>
+            <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold uppercase tracking-wider opacity-80">
+                <a href="#home" class="nav-link hover:text-blue-500 transition">Home</a>
+                <a href="#contact" class="nav-link hover:text-blue-500 transition">Contacts</a>
+                <a href="#about" class="nav-link hover:text-blue-500 transition">About Me</a>
+                <a href="#resume" class="nav-link hover:text-blue-500 transition">Resume</a>
+                <a href="#projects" class="nav-link hover:text-blue-500 transition">Projects</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-content">
+
+        <!-- ===== HOME ===== -->
+        <main id="home" class="grid lg:grid-cols-2 gap-16 items-center pt-12 mb-32 scroll-mt-32">
+            <section class="order-2 lg:order-1">
+                <span class="text-blue-500 font-bold tracking-widest text-xs uppercase">Welcome to my world</span>
+                <h2 class="text-5xl md:text-6xl font-bold mt-2 mb-4 tracking-tight">ALAM AL KAHAF</h2>
+                <p class="text-xl font-semibold mb-4">Bachelor Student at Dong-A University</p>
+                <p class="text-lg opacity-80 leading-relaxed mb-8">
+                    Turning data into decisions. I focus on finance and analytics: valuing businesses,
+                    reading markets, and using data tools to find the story behind the numbers.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <a href="mailto:2417735@donga.ac.kr" class="social-link p-4 rounded-2xl flex items-center font-medium">
+                        <svg class="mr-3 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        2417735@donga.ac.kr
+                    </a>
+                </div>
+            </section>
+
+            <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
+                <div class="portrait-frame">
+                    <div class="portrait-inner">
+                        <!-- Replace images/profile.png with your portrait photo -->
+                        <img src="images/profile.png" alt="Portrait of Alam Al Kahaf" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ===== ABOUT ME ===== -->
+        <section id="about" class="mb-24 scroll-mt-32">
+            <h3 class="text-2xl font-bold mb-10 flex items-center">
+                <span class="w-8 h-1 bg-blue-500 mr-4"></span> About Me
+            </h3>
+            <div class="project-box p-8 md:p-10 rounded-3xl">
+                <p class="text-base md:text-lg opacity-80 leading-relaxed mb-6">
+                    I'm a bachelor student at Dong-A University in Busan, studying business with a focus on
+                    finance, analytics and international trade. I enjoy building models that explain how
+                    markets and companies work, from hotel valuations to marketing data in IBM SPSS.
+                    Outside class, I ride, hike, read and travel.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag bg-blue-500 px-3 py-1 rounded-full uppercase font-bold text-white">Finance &amp; Valuation</span>
+                    <span class="tag bg-purple-500 px-3 py-1 rounded-full uppercase font-bold text-white">Data Analytics</span>
+                    <span class="tag bg-green-500 px-3 py-1 rounded-full uppercase font-bold text-white">Marketing Analytics</span>
+                    <span class="tag bg-yellow-500 px-3 py-1 rounded-full uppercase font-bold text-white">International Trade</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== RESUME ===== -->
+        <section id="resume" class="mb-24 scroll-mt-32">
+            <h3 class="text-2xl font-bold mb-10 flex items-center">
+                <span class="w-8 h-1 bg-purple-500 mr-4"></span> Resume
+            </h3>
+            <div class="drive-box rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-6 text-left">
+                    <div class="bg-blue-500 p-4 rounded-2xl text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold">My Resume</h4>
+                        <p class="text-sm opacity-60">Education, skills and experience in one page.</p>
+                    </div>
+                </div>
+                <!-- Put your resume in resume/ and change href to e.g. resume/resume.pdf -->
+                <a href="#resume" class="bg-blue-500 text-white px-8 py-4 rounded-full font-bold hover:bg-blue-600 transition shadow-lg shadow-blue-500/30">
+                    View Resume
+                </a>
+            </div>
+        </section>
+
+        <!-- ===== ACADEMIC PROJECTS ===== -->
+        <section id="projects" class="mb-32 scroll-mt-32">
+            <h3 class="text-2xl font-bold mb-10 flex items-center">
+                <span class="w-8 h-1 bg-blue-500 mr-4"></span> Academic Projects
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-box p-8 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-xl font-bold mb-3 text-blue-500">Hotel Valuation</h4>
+                        <p class="text-sm opacity-70 mb-6">Finance project estimating the value of a hotel business.</p>
+                    </div>
+                    <!-- Add link: projects/hotel-valuation.pdf -->
+                    <a href="#" class="text-xs font-bold uppercase tracking-widest hover:text-blue-500 transition">View Report &rarr;</a>
+                </div>
+                <div class="project-box p-8 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-xl font-bold mb-3 text-purple-500">Marketing Analytics</h4>
+                        <p class="text-sm opacity-70 mb-6">Analyzing consumer and survey data with IBM SPSS to support marketing decisions.</p>
+                    </div>
+                    <!-- Add link: projects/marketing-analytics.pdf -->
+                    <a href="#" class="text-xs font-bold uppercase tracking-widest hover:text-purple-500 transition">View Report &rarr;</a>
+                </div>
+                <div class="project-box p-8 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-xl font-bold mb-3 text-green-500">Trade Data Analysis</h4>
+                        <p class="text-sm opacity-70 mb-6">Analyzing the Gravity Model and global trade evolution using AI tools.</p>
+                    </div>
+                    <a href="#" class="text-xs font-bold uppercase tracking-widest hover:text-green-500 transition">View Report &rarr;</a>
+                </div>
+                <div class="project-box p-8 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-xl font-bold mb-3 text-yellow-500">Trade &amp; Management Science</h4>
+                        <p class="text-sm opacity-70 mb-6">Course project with full notes, README and optimization spreadsheets.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-x-6 gap-y-2">
+                        <a href="https://2417735.github.io/Course_Overview.-/index.html" target="_blank" class="text-xs font-bold uppercase tracking-widest hover:text-yellow-500 transition">Project Site &rarr;</a>
+                        <a href="https://drive.google.com/drive/folders/17EOkcWEv--5dJEsctmHKzpV-7P2oz_Qn?usp=drive_link" target="_blank" class="text-xs font-bold uppercase tracking-widest hover:text-yellow-500 transition">Drive Folder &rarr;</a>
+                    </div>
+                </div>
+                <div class="project-box p-8 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-xl font-bold mb-3 text-red-500">Linear Equation Solver</h4>
+                        <p class="text-sm opacity-70 mb-6">Interactive tool for academic linear modeling and visualization.</p>
+                    </div>
+                    <a href="linear.html" class="text-xs font-bold uppercase tracking-widest hover:text-red-500 transition">Open Solver Tool &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ADVENTURES & INSIGHTS ===== -->
+        <section id="adventures" class="mb-32 scroll-mt-32">
+            <h3 class="text-2xl font-bold mb-10 flex items-center">
+                <span class="w-8 h-1 bg-red-500 mr-4"></span> Adventures &amp; Insights
+            </h3>
+
+            <div class="project-box p-8 rounded-3xl border-2 border-dashed border-blue-500/50 bg-blue-500/5 mb-14">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div class="max-w-2xl text-left">
+                        <h4 class="text-2xl font-bold text-blue-500 mb-2 flex items-center gap-2">
+                            <span>💡</span> Driving Quest
+                        </h4>
+                        <p class="text-sm opacity-80 leading-relaxed">
+                            Beyond data, I'm documenting the <strong>South Korea Driver's License</strong> process and the legendary <strong>4-Rivers Bike Trip</strong>. High-performance resilience translated into a complete guide.
+                        </p>
+                    </div>
+                    <a href="Drive4.html" class="bg-blue-500 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-600 transition shadow-lg whitespace-nowrap">
+                        Open Guide &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Trips & Rides -->
+            <h4 class="text-sm font-bold uppercase tracking-widest opacity-60 mb-6">Trips &amp; Rides</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-14">
+                <div class="adventure-card rounded-3xl overflow-hidden group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="images/geumjeongsan.jpeg" alt="Hiking Geumjeongsan" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6 text-left">
+                        <h4 class="text-lg font-bold mb-2 text-blue-500">Hiking Geumjeongsan</h4>
+                        <p class="opacity-70 text-xs leading-relaxed">A journey to Busan's peak. Reflection on nature and academic discipline.</p>
+                    </div>
+                </div>
+                <div class="adventure-card rounded-3xl overflow-hidden group">
+                    <div class="h-48 overflow-hidden">
+                        <!-- Replace with <img src="images/geoje.jpg"> -->
+                        <div class="card-art w-full h-full bg-gradient-to-br from-cyan-400 to-blue-600">🏝️</div>
+                    </div>
+                    <div class="p-6 text-left">
+                        <h4 class="text-lg font-bold mb-2 text-cyan-500">Geoje Island</h4>
+                        <p class="opacity-70 text-xs leading-relaxed">Coastal roads, quiet beaches and island views on Korea's south coast.</p>
+                    </div>
+                </div>
+                <div class="adventure-card rounded-3xl overflow-hidden group">
+                    <div class="h-48 overflow-hidden">
+                        <!-- Replace with <img src="images/yeongnam-alps.jpg"> -->
+                        <div class="card-art w-full h-full bg-gradient-to-br from-emerald-400 to-green-700">⛰️</div>
+                    </div>
+                    <div class="p-6 text-left">
+                        <h4 class="text-lg font-bold mb-2 text-green-500">Ulsan Yeongnam Alps</h4>
+                        <p class="opacity-70 text-xs leading-relaxed">High ridges and silver-grass fields across Ulsan's mountain range.</p>
+                    </div>
+                </div>
+                <div class="adventure-card rounded-3xl overflow-hidden group">
+                    <div class="h-48 overflow-hidden">
+                        <!-- Replace with <img src="images/busan-moto.jpg"> -->
+                        <div class="card-art w-full h-full bg-gradient-to-br from-orange-400 to-red-600">🏍️</div>
+                    </div>
+                    <div class="p-6 text-left">
+                        <h4 class="text-lg font-bold mb-2 text-red-500">Busan Moto Ride Routes</h4>
+                        <p class="opacity-70 text-xs leading-relaxed">My favorite motorcycle routes along Busan's coast and hills.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Books -->
+            <h4 class="text-sm font-bold uppercase tracking-widest opacity-60 mb-6">Book Reviews</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-14">
+                <div class="adventure-card rounded-3xl overflow-hidden group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="images/atomic-habits.jpg" alt="Atomic Habits" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6 text-left">
+                        <h4 class="text-lg font-bold mb-2 text-green-500">Atomic Habits</h4>
+                        <p class="opacity-70 text-xs leading-relaxed">Applying 1% improvements to trade data modeling and study routines.</p>
+                    </div>
+                </div>
+                <div class="adventure-card rounded-3xl overflow-hidden group">
+                    <div class="h-48 overflow-hidden">
+                        <!-- Replace with <img src="images/men-without-women.jpg"> -->
+                        <div class="card-art w-full h-full bg-gradient-to-br from-slate-500 to-slate-800">📖</div>
+                    </div>
+                    <div class="p-6 text-left">
+                        <h4 class="text-lg font-bold mb-2 text-blue-500">Men Without Women</h4>
+                        <p class="opacity-70 text-xs leading-relaxed">Haruki Murakami's short stories about loneliness, love and loss.</p>
+                    </div>
+                </div>
+                <div class="adventure-card rounded-3xl overflow-hidden group">
+                    <div class="h-48 overflow-hidden">
+                        <!-- Replace with <img src="images/catch-22.jpg"> -->
+                        <div class="card-art w-full h-full bg-gradient-to-br from-amber-400 to-orange-600">📕</div>
+                    </div>
+                    <div class="p-6 text-left">
+                        <h4 class="text-lg font-bold mb-2 text-yellow-500">Catch-22</h4>
+                        <p class="opacity-70 text-xs leading-relaxed">Joseph Heller's satire on war and the absurd logic of bureaucracy.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Movies -->
+            <h4 class="text-sm font-bold uppercase tracking-widest opacity-60 mb-6">Movie Reviews</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div class="adventure-card rounded-3xl overflow-hidden group">
+                    <div class="h-40 overflow-hidden">
+                        <img src="images/apur-sansar.jpg" alt="Apur Sangsar" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-5 text-left">
+                        <h4 class="text-base font-bold mb-2 text-yellow-500">Apur Sangsar</h4>
+                        <p class="opacity-70 text-xs leading-relaxed">Satyajit Ray's story of life, loss and resilience.</p>
+                    </div>
+                </div>
+                <div class="adventure-card rounded-3xl overflow-hidden group">
+                    <div class="h-40 overflow-hidden">
+                        <!-- Replace with <img src="images/benjamin-button.jpg"> -->
+                        <div class="card-art w-full h-full bg-gradient-to-br from-sky-300 to-indigo-600">🎬</div>
+                    </div>
+                    <div class="p-5 text-left">
+                        <h4 class="text-base font-bold mb-2 text-blue-500">The Curious Case of Benjamin Button</h4>
+                        <p class="opacity-70 text-xs leading-relaxed">A life lived in reverse, and what time really means.</p>
+                    </div>
+                </div>
+                <div class="adventure-card rounded-3xl overflow-hidden group">
+                    <div class="h-40 overflow-hidden">
+                        <!-- Replace with <img src="images/shutter-island.jpg"> -->
+                        <div class="card-art w-full h-full bg-gradient-to-br from-gray-600 to-gray-900">🎬</div>
+                    </div>
+                    <div class="p-5 text-left">
+                        <h4 class="text-base font-bold mb-2 text-gray-500">Shutter Island</h4>
+                        <p class="opacity-70 text-xs leading-relaxed">Scorsese's psychological thriller on memory and guilt.</p>
+                    </div>
+                </div>
+                <div class="adventure-card rounded-3xl overflow-hidden group">
+                    <div class="h-40 overflow-hidden">
+                        <!-- Replace with <img src="images/green-mile.jpg"> -->
+                        <div class="card-art w-full h-full bg-gradient-to-br from-lime-400 to-green-700">🎬</div>
+                    </div>
+                    <div class="p-5 text-left">
+                        <h4 class="text-base font-bold mb-2 text-green-500">The Green Mile</h4>
+                        <p class="opacity-70 text-xs leading-relaxed">A prison drama about kindness, justice and miracles.</p>
+                    </div>
+                </div>
+                <div class="adventure-card rounded-3xl overflow-hidden group">
+                    <div class="h-40 overflow-hidden">
+                        <!-- Replace with <img src="images/lost-in-translation.jpg"> -->
+                        <div class="card-art w-full h-full bg-gradient-to-br from-pink-400 to-purple-700">🎬</div>
+                    </div>
+                    <div class="p-5 text-left">
+                        <h4 class="text-base font-bold mb-2 text-purple-500">Lost in Translation</h4>
+                        <p class="opacity-70 text-xs leading-relaxed">Two strangers finding connection in Tokyo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FEATURED TRIPS ===== -->
+        <section id="jeju-adventure" class="mb-10 text-left">
+            <div class="jeju-gradient rounded-[2.5rem] md:rounded-[3rem] p-8 md:p-16 text-white relative overflow-hidden shadow-2xl">
+                <div class="absolute right-0 top-0 w-1/2 h-full opacity-30">
+                    <img src="images/jeju.jpeg" alt="Jeju Trip" class="w-full h-full object-cover">
+                </div>
+                <div class="relative z-10 max-w-xl">
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-widest">Featured Trip</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-6">Jeju Island Trip</h2>
+                    <p class="opacity-90 leading-relaxed text-sm md:text-base">
+                        Exploring South Korea's natural wonder. From the volcanic heights of Hallasan to the deep blue coasts of Seogwipo.
+                    </p>
+                    <div class="mt-8 flex items-center space-x-4">
+                        <div class="h-px w-12 bg-white/50"></div>
+                        <span class="text-xs font-mono opacity-70">Spring 2026 Memories</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="osaka-castle" class="mb-10 text-left">
+            <div class="osaka-gradient rounded-[2.5rem] md:rounded-[3rem] p-8 md:p-16 text-white relative overflow-hidden shadow-2xl">
+                <!-- Add a photo: <div class="absolute right-0 top-0 w-1/2 h-full opacity-30"><img src="images/osaka-castle.jpg" class="w-full h-full object-cover"></div> -->
+                <div class="absolute right-6 md:right-16 top-1/2 -translate-y-1/2 text-[8rem] md:text-[12rem] leading-none opacity-20 select-none">🏯</div>
+                <div class="relative z-10 max-w-xl">
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-widest">Featured Trip</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-2">Osaka Castle</h2>
+                    <h3 class="text-2xl font-bold opacity-80 mb-6">大阪城</h3>
+                    <p class="opacity-90 leading-relaxed text-sm md:text-base">
+                        Built by Toyotomi Hideyoshi in 1583, the castle stands over stone walls and moats in the heart of Osaka. A reminder of history, strategy and rebuilding.
+                    </p>
+                    <div class="mt-8 flex items-center space-x-4">
+                        <div class="h-px w-12 bg-white/50"></div>
+                        <span class="text-xs font-mono opacity-70">34.6873° N, 135.5262° E</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="fuji-tribute" class="fuji-gradient rounded-[2.5rem] md:rounded-[3rem] p-12 md:p-24 text-center text-white relative overflow-hidden mb-24">
+            <div class="absolute inset-0 opacity-20 pointer-events-none">
+                <img src="images/fuji.jpg" alt="Fuji" class="w-full h-full object-cover">
+            </div>
+            <div class="relative z-10">
+                <h2 class="text-7xl md:text-9xl font-black opacity-10 absolute -top-10 left-1/2 -translate-x-1/2 select-none">FUJI</h2>
+                <h3 class="text-4xl md:text-6xl font-bold mb-6">富士山</h3>
+                <p class="max-w-xl mx-auto opacity-80 leading-loose text-sm px-4">
+                    At 3,776 meters, Mt. Fuji is the peak of resilience. A reminder that greatness is built on a solid foundation.
+                </p>
+                <div class="mt-10 text-[10px] tracking-[0.3em] opacity-40 uppercase font-mono">35.3606° N, 138.7274° E</div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACTS ===== -->
+        <section id="contact" class="mb-10 scroll-mt-32">
+            <h3 class="text-2xl font-bold mb-10 flex items-center">
+                <span class="w-8 h-1 bg-green-500 mr-4"></span> Contacts
+            </h3>
+            <div class="project-box p-8 md:p-10 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6">
+                <p class="text-base md:text-lg opacity-80">Open to internships, projects and a good conversation about data.</p>
+                <a href="mailto:2417735@donga.ac.kr" class="social-link p-4 rounded-2xl flex items-center font-medium whitespace-nowrap">
+                    <svg class="mr-3 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    2417735@donga.ac.kr
+                </a>
+            </div>
+        </section>
+
+        <footer class="mt-20 pb-10 text-center opacity-40 text-xs">
+            &copy; 2026 ALAM AL KAHAF • Designed with Passion
+        </footer>
+
+    </div>
+</body>
+</html>
