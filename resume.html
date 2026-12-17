@@ -21,7 +21,7 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             overflow-x: hidden;
-            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="black" stroke="white" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>'), auto;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path d="M6 3 L6 23 L11 18.5 L14.5 26 L18 24.5 L14.6 17.2 L21 17.2 Z" fill="black" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg>') 6 3, auto;
         }
 
         a, button { cursor: pointer; }
@@ -139,8 +139,7 @@
     </header>
 
     <div class="main-content">
-        <!-- ===== RESUME ===== -->
-        <section id="resume" class="mb-24 scroll-mt-32 pt-16 min-h-[50vh]">
+        <section id="resume" class="mb-10 pt-16 min-h-[50vh]">
             <h3 class="text-2xl font-bold mb-10 flex items-center">
                 <span class="w-8 h-1 bg-purple-500 mr-4"></span> Resume
             </h3>
@@ -154,12 +153,32 @@
                         <p class="text-sm opacity-60">Education, skills and experience in one page.</p>
                     </div>
                 </div>
-                <!-- Put your resume in resume/ and change href to e.g. resume/resume.pdf -->
-                <a href="#" class="bg-blue-500 text-white px-8 py-4 rounded-full font-bold hover:bg-blue-600 transition shadow-lg shadow-blue-500/30">
-                    View Resume
-                </a>
+                <button type="button" onclick="openResumeModal()" class="bg-blue-500 text-white px-8 py-4 rounded-full font-bold hover:bg-blue-600 transition shadow-lg shadow-blue-500/30">
+                    Download Resume
+                </button>
             </div>
         </section>
+
+        <!-- Download permission pop-up. Put your file at resume/resume.pdf -->
+        <div id="resume-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/40 backdrop-blur-sm p-6" onclick="if(event.target===this)closeResumeModal()">
+            <div class="bg-white rounded-3xl p-8 max-w-sm w-full shadow-2xl text-center">
+                <div class="mx-auto mb-4 w-14 h-14 rounded-2xl bg-blue-500 text-white flex items-center justify-center">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </div>
+                <h4 class="text-lg font-bold mb-2">Download resume?</h4>
+                <p class="text-sm opacity-70 mb-6">This will save <strong>Alam_Al_Kahaf_Resume.pdf</strong> to your device.</p>
+                <div class="flex gap-3 justify-center">
+                    <button type="button" onclick="closeResumeModal()" class="px-6 py-3 rounded-full font-bold bg-gray-100 hover:bg-gray-200 transition">Cancel</button>
+                    <a href="resume/resume.pdf" download="Alam_Al_Kahaf_Resume.pdf" onclick="closeResumeModal()" class="px-6 py-3 rounded-full font-bold bg-blue-500 text-white hover:bg-blue-600 transition">Allow</a>
+                </div>
+            </div>
+        </div>
+        <script>
+            const resumeModal = document.getElementById('resume-modal');
+            function openResumeModal() { resumeModal.classList.remove('hidden'); resumeModal.classList.add('flex'); }
+            function closeResumeModal() { resumeModal.classList.add('hidden'); resumeModal.classList.remove('flex'); }
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeResumeModal(); });
+        </script>
 
         <footer class="mt-20 pb-10 text-center opacity-40 text-xs">
             &copy; 2026 ALAM AL KAHAF • Designed with Passion

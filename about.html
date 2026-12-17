@@ -21,7 +21,7 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             overflow-x: hidden;
-            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="black" stroke="white" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>'), auto;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path d="M6 3 L6 23 L11 18.5 L14.5 26 L18 24.5 L14.6 17.2 L21 17.2 Z" fill="black" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg>') 6 3, auto;
         }
 
         a, button { cursor: pointer; }
@@ -139,17 +139,38 @@
     </header>
 
     <div class="main-content">
-        <!-- ===== ABOUT ME ===== -->
-        <section id="about" class="mb-24 scroll-mt-32 pt-16 min-h-[50vh]">
+        <section id="about" class="mb-10 pt-16 min-h-[50vh]">
             <h3 class="text-2xl font-bold mb-10 flex items-center">
                 <span class="w-8 h-1 bg-blue-500 mr-4"></span> About Me
             </h3>
+            <div class="project-box p-8 md:p-10 rounded-3xl mb-8">
+                <span class="text-blue-500 font-bold tracking-widest text-xs uppercase">Motivation</span>
+                <p class="text-xl md:text-2xl font-semibold leading-relaxed mt-3">
+                    &ldquo;Small steps every day add up. I came a long way to learn, and I keep going one step at a time.&rdquo;
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div class="project-box p-8 rounded-3xl">
+                    <div class="text-4xl mb-4">🇧🇩</div>
+                    <h4 class="text-lg font-bold mb-2 text-green-600">Bangladesh</h4>
+                    <p class="text-sm opacity-70 leading-relaxed">Where my journey began. Growing up in Bangladesh taught me to work hard and dream big.</p>
+                </div>
+                <div class="project-box p-8 rounded-3xl">
+                    <div class="text-4xl mb-4">✈️</div>
+                    <h4 class="text-lg font-bold mb-2 text-blue-500">The Move</h4>
+                    <p class="text-sm opacity-70 leading-relaxed">I moved to South Korea to study, learning a new language, a new culture and a new way of life.</p>
+                </div>
+                <div class="project-box p-8 rounded-3xl">
+                    <div class="text-4xl mb-4">🇰🇷</div>
+                    <h4 class="text-lg font-bold mb-2 text-red-500">South Korea</h4>
+                    <p class="text-sm opacity-70 leading-relaxed">Now a bachelor student at Dong-A University in Busan, focusing on finance, analytics and international trade.</p>
+                </div>
+            </div>
             <div class="project-box p-8 md:p-10 rounded-3xl">
                 <p class="text-base md:text-lg opacity-80 leading-relaxed mb-6">
-                    I'm a bachelor student at Dong-A University in Busan, studying business with a focus on
-                    finance, analytics and international trade. I enjoy building models that explain how
-                    markets and companies work, from hotel valuations to marketing data in IBM SPSS.
-                    Outside class, I ride, hike, read and travel.
+                    I enjoy building models that explain how markets and companies work, from hotel valuations to
+                    marketing data in IBM SPSS. Outside class, I ride, hike, read and travel, and I share what I learn
+                    as guides for other students starting their own life in Korea.
                 </p>
                 <div class="flex flex-wrap gap-2">
                     <span class="tag bg-blue-500 px-3 py-1 rounded-full uppercase font-bold text-white">Finance &amp; Valuation</span>
