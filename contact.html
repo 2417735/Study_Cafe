@@ -21,7 +21,7 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             overflow-x: hidden;
-            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="black" stroke="white" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>'), auto;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path d="M6 3 L6 23 L11 18.5 L14.5 26 L18 24.5 L14.6 17.2 L21 17.2 Z" fill="black" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg>') 6 3, auto;
         }
 
         a, button { cursor: pointer; }
@@ -139,16 +139,28 @@
     </header>
 
     <div class="main-content">
-        <!-- ===== CONTACTS ===== -->
-        <section id="contact" class="mb-10 scroll-mt-32 pt-16 min-h-[50vh]">
+        <section id="contact" class="mb-10 pt-16 min-h-[50vh]">
             <h3 class="text-2xl font-bold mb-10 flex items-center">
                 <span class="w-8 h-1 bg-green-500 mr-4"></span> Contacts
             </h3>
-            <div class="project-box p-8 md:p-10 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6">
-                <p class="text-base md:text-lg opacity-80">Open to internships, projects and a good conversation about data.</p>
-                <a href="mailto:2417735@donga.ac.kr" class="social-link p-4 rounded-2xl flex items-center font-medium whitespace-nowrap">
-                    <svg class="mr-3 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    2417735@donga.ac.kr
+            <p class="text-base md:text-lg opacity-80 mb-8">Open to internships, projects and a good conversation about data.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <a href="mailto:2417735@donga.ac.kr" target="_blank" class="social-link p-5 rounded-2xl flex items-center font-medium">
+                    <svg class="mr-4 shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <span>2417735@donga.ac.kr</span>
+                </a>
+                <a href="tel:+821096724615" target="_blank" class="social-link p-5 rounded-2xl flex items-center font-medium">
+                    <svg class="mr-4 shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <span>010-9672-4615</span>
+                </a>
+                <!-- YouTube: replace the search link with your channel URL, e.g. https://www.youtube.com/@yourhandle -->
+                <a href="https://www.youtube.com/results?search_query=kahaf%26Int." target="_blank" class="social-link p-5 rounded-2xl flex items-center font-medium">
+                    <svg class="mr-4 shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                    <span>YouTube · kahaf&amp;Int.</span>
+                </a>
+                <a href="https://www.instagram.com/being_choto/" target="_blank" class="social-link p-5 rounded-2xl flex items-center font-medium">
+                    <svg class="mr-4 shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    <span>Instagram · @being_choto</span>
                 </a>
             </div>
         </section>
