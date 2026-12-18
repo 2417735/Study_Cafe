@@ -7,9 +7,10 @@ Personal portfolio site. Open `index.html` (served by GitHub Pages).
 | Path | What goes there |
 |------|-----------------|
 | `index.html` | Main portfolio page |
-| `Drive4.html` | Korea driver's license and 4-Rivers bike guide |
-| `topik.html`, `ielts.html`, `parttime.html`, `banking.html` | Korea life guides |
-| `linear.html` | Linear equation solver |
+| `pages/Drive4.html` | Korea driver's license and 4-Rivers bike guide |
+| `pages/topik.html`, `pages/ielts.html`, `pages/parttime.html`, `pages/banking.html` | Korea life guides |
+| `pages/linear.html` |
+| `pages/about.html`, `pages/resume.html`, `pages/contact.html` | Nav-bar pages | Linear equation solver |
 | `images/` | Photos used on the page (portrait, trips, books, movies) |
 | `projects/` | Project reports and files (PDF, slides, spreadsheets) |
 | `resume/` | Resume file |
